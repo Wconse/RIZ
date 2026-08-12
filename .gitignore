@@ -1,0 +1,7 @@
+
+node_modules/
+dist/
+.env
+data/content.json
+data/leads.ndjson
+data/uploads/

@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* COAL — угольный/графитовый фон (тёмная тема) */
+  --color-coal-700: #34302b;
+  --color-coal-800: #25221e;
+  --color-coal-850: #1d1b17;
+  --color-coal-900: #181613;
+  --color-coal-950: #100f0c;
+
+  /* SAND — тёплый светлый текст для тёмного фона */
+  --color-sand-100: #f4efe6;
+  --color-sand-200: #ddd5c6;
+  --color-sand-300: #b8b0a0;
+  --color-sand-500: #8a8377;
+
+  /* TERRA — фирменный красный акцент РИЗОЛИН */
+  --color-terra-300: #f06a6a;
+  --color-terra-400: #df3b3b;
+  --color-terra-500: #c81717;
+  --color-terra-600: #a80f0f;
+
+  --shadow-industrial: 0 18px 45px -24px rgba(0, 0, 0, 0.7);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-coal-950);
+    color: var(--color-sand-200);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-terra-500);
+    color: #fff;
+  }
+
+  section[id] {
+    scroll-margin-top: 92px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-coal-950);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-coal-700);
+    border: 3px solid var(--color-coal-950);
+    border-radius: 999px;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.hero-grid {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ===== Inline-редактирование текста ===== */
+.t-edit {
+  cursor: text;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px transparent;
+  transition: box-shadow 0.15s ease, background 0.15s ease;
+}
+.t-edit:hover {
+  background: rgba(200, 23, 23, 0.18);
+  box-shadow: 0 0 0 1px rgba(223, 59, 59, 0.7);
+}
+.t-edit-sel {
+  background: rgba(200, 23, 23, 0.28) !important;
+  box-shadow: 0 0 0 2px #df3b3b !important;
+}
+
+.edit-bar-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+  pointer-events: none;
+}
+.edit-bar {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 38rem;
+  border-radius: 14px;
+  border: 1px solid var(--color-coal-700);
+  background: var(--color-coal-900);
+  box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.6);
+  padding: 14px;
+}
+.edit-bar-input {
+  width: 100%;
+  resize: vertical;
+  border-radius: 8px;
+  border: 1px solid var(--color-coal-700);
+  background: var(--color-coal-850);
+  color: var(--color-sand-100);
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+}
+.edit-bar-input:focus {
+  border-color: var(--color-terra-400);
+}
+.eb-btn {
+  border-radius: 8px;
+  border: 1px solid var(--color-coal-700);
+  background: var(--color-coal-800);
+  color: var(--color-sand-100);
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.eb-btn:hover {
+  background: var(--color-coal-700);
+}
+.eb-btn-primary {
+  background: var(--color-terra-500);
+  border-color: var(--color-terra-500);
+  color: #fff;
+}
+.eb-btn-primary:hover {
+  background: var(--color-terra-600);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
