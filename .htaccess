@@ -1,0 +1,18 @@
+SetEnv GHOST_NODE_VERSION_CHECK false
+SetEnv NODE_ENV production
+SetEnv APP_NAME riz
+SetEnv ADMIN_PASSWORD_HASH CHANGE_ME_BEFORE_ADMIN_LOGIN
+
+PassengerStartupFile app.cjs
+PassengerResolveSymlinksInDocumentRoot on
+PassengerAppType node
+PassengerAppRoot /home/maxsimus/domains/xn--74-slcdbrpfp.xn--p1ai/public_html
+Options -MultiViews
+Require all granted
+
+RewriteEngine On
+RewriteRule ^(?:data|server)(?:/|$) - [F,L]
+
+<FilesMatch "^(?:\.env(?:\..*)?|app\.cjs|package(?:-lock)?\.json|.*\.mjs)$">
+    Require all denied
+</FilesMatch>
