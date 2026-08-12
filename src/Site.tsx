@@ -35,7 +35,7 @@ const materialTypes = [
 ];
 
 const DEFAULT_WORKS = [
-  { id: "roof", title: "Ремонт плоской кровли", description: "Герметизация основания и устройство самоклеящегося покрытия без открытого огня.", image: "images/product-roll.jpg" },
+  { id: "roof", title: "Ремонт плоской кровли", description: "Герметизация основания и устройство самоклеящегося покрытия без открытого огня.", image: "images/result-roof.jpg" },
   { id: "junction", title: "Гидроизоляция примыканий", description: "Подготовка поверхности, усиление стыков и защита сложных узлов от протечек.", image: "images/rizolin-fsa.webp" },
 ];
 
